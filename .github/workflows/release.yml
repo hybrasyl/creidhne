@@ -25,9 +25,6 @@ name: Release
 # Everything below still runs on a `v*` tag and on workflow_dispatch, including
 # validate, so a release is still gated and the macOS and Linux artifacts are
 # still built -- neither can be built on the dev box at all.
-#
-# Fire it by hand when a change is platform-shaped:
-#   gh workflow run release.yml --ref <branch>
 
 # TAG DIRECTLY (Sabrael, 2026-10-12). Do not rehearse a release with
 # workflow_dispatch before you push the tag. The `release` job runs only after
