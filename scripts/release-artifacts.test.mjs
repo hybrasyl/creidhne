@@ -70,6 +70,21 @@ const releaseGlobs = (() => {
   return globs
 })()
 
+describe('artifact names', () => {
+  it('names the dmg and the AppImage from the lower-case package name', () => {
+    // With no `appImage:` block the AppImage took its name from productName, so
+    // v1.16.0 shipped Creidhne-1.16.0.AppImage beside lower-case assets.
+    for (const block of ['dmg', 'appImage']) {
+      expect(builder).toMatch(
+        new RegExp(
+          `^${block}:\\n {2}artifactName: \\$\\{name\\}-\\$\\{version\\}\\.\\$\\{ext\\}$`,
+          'm'
+        )
+      )
+    }
+  })
+})
+
 describe('every configured target reaches the release (HTOO-373)', () => {
   // suffix → the glob that must publish it. Keyed on what the artifact is
   // CALLED, because that is what both halves have to agree about: the left is

@@ -221,4 +221,8 @@ linux:
   # filename and to `productName` for `StartupWMClass`, which is `creidhne` against
   # `Creidhne` -- and a mismatch there is exactly the generic-icon symptom.
   syncDesktopName: true
+# Lower-case, like the dmg above. Without this block the AppImage takes its name
+# from productName (Creidhne-1.16.0.AppImage) and the other assets do not.
+appImage:
+  artifactName: ${name}-${version}.${ext}
 npmRebuild: false
