@@ -41,6 +41,10 @@ first section written to the rules above.
 
 ## [Unreleased]
 
+### Changed
+
+- **The AppImage file name is lower case, like the other downloads:** `creidhne-X.Y.Z.AppImage`.
+
 ## [1.16.0] - 2026-11-19
 
 ### Added
